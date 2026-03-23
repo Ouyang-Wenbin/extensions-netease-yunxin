@@ -1,0 +1,67 @@
+{
+  "name": "@openclaw/extensions-netease-yunxin",
+  "version": "0.1.0",
+  "description": "OpenClaw NetEase Yunxin IM channel plugin",
+  "type": "module",
+  "main": "dist/index.js",
+  "types": "dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    }
+  },
+  "files": [
+    "dist",
+    "openclaw.plugin.json",
+    "README.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "clean": "rimraf dist",
+    "build": "tsup index.ts --format esm --dts --outDir dist --target node22",
+    "build:check": "npm run build && npm pack --dry-run",
+    "publish:dry": "npm publish --access public --dry-run",
+    "publish:latest": "npm publish --access public",
+    "publish:beta": "npm publish --access public --tag beta"
+  },
+  "dependencies": {
+    "node-nim": "10.9.76",
+    "zod": "^4.1.5"
+  },
+  "peerDependencies": {
+    "openclaw": ">=2026.2.17"
+  },
+  "devDependencies": {
+    "openclaw": "^2026.2.17",
+    "rimraf": "^6.0.1",
+    "tsup": "^8.5.0",
+    "typescript": "^5.9.2"
+  },
+  "openclaw": {
+    "extensions": [
+      "./dist/index.js"
+    ],
+    "channel": {
+      "id": "netease-yunxin",
+      "label": "网易云信 IM",
+      "selectionLabel": "网易云信 IM (NIM)",
+      "docsPath": "/channels/netease-yunxin",
+      "docsLabel": "netease-yunxin",
+      "blurb": "NetEase Yunxin IM (NIM) for message send and receive.",
+      "aliases": [
+        "yunxin",
+        "nim"
+      ],
+      "order": 70
+    },
+    "install": {
+      "npmSpec": "@openclaw/extensions-netease-yunxin",
+      "defaultChoice": "npm"
+    }
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "license": "MIT"
+}
