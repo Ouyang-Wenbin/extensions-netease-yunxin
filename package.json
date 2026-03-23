@@ -1,6 +1,6 @@
 {
-  "name": "@openclaw/extensions-netease-yunxin",
-  "version": "0.1.0",
+  "name": "@lyjclaw/extensions-netease-yunxin",
+  "version": "0.1.1",
   "description": "OpenClaw NetEase Yunxin IM channel plugin",
   "type": "module",
   "main": "dist/index.js",
@@ -56,7 +56,7 @@
       "order": 70
     },
     "install": {
-      "npmSpec": "@openclaw/extensions-netease-yunxin",
+      "npmSpec": "@lyjclaw/extensions-netease-yunxin",
       "defaultChoice": "npm"
     }
   },

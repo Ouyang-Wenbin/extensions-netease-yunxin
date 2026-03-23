@@ -74,7 +74,8 @@ export async function sendMessageNeteaseYunxinWithConfig(params: {
       };
     }
     try {
-      conn = await createNimConnection({
+      conn =
+        (await createNimConnection({
         accountId,
         appKey: account.appKey,
         accid: account.nimAccountId,
@@ -87,8 +88,8 @@ export async function sendMessageNeteaseYunxinWithConfig(params: {
                 linkOption: account.config.linkOption,
                 basicOption: account.config.basicOption,
               }
-            : undefined,
-      });
+              : undefined,
+        })) ?? undefined;
     } catch (err) {
       const msg = err instanceof Error ? err.message : String(err);
       return { ok: false, error: msg };

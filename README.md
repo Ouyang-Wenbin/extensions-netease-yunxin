@@ -1,4 +1,4 @@
-# @openclaw/extensions-netease-yunxin
+# @lyjclaw/extensions-netease-yunxin
 
 NetEase Yunxin IM (NIM) plugin for OpenClaw.
 
@@ -25,13 +25,13 @@ npm run publish:beta
 ## Verify
 
 ```bash
-npm view @openclaw/extensions-netease-yunxin version
+npm view @lyjclaw/extensions-netease-yunxin version
 ```
 
 ## Install In OpenClaw
 
 ```bash
-openclaw plugins install @openclaw/extensions-netease-yunxin
+openclaw plugins install @lyjclaw/extensions-netease-yunxin
 ```
 
 Then run:
@@ -43,7 +43,7 @@ openclaw plugins list
 ## One-Page Install Manual
 
 1. Install/upgrade OpenClaw first.
-2. Install plugin from npm: `openclaw plugins install @openclaw/extensions-netease-yunxin`.
+2. Install plugin from npm: `openclaw plugins install @lyjclaw/extensions-netease-yunxin`.
 3. Configure channel account fields (`appKey`, `accountId`, `token`).
 4. Restart gateway or run onboarding again.
 
@@ -51,3 +51,17 @@ openclaw plugins list
 
 - `unsafe plugin manifest path`: do not use `Use local plugin path` pointing to pnpm global store directories.
 - network timeout: check access to npm registry and GitHub codeload endpoints.
+- `node-nim load failed: Cannot find module '../build/Release/node-nim.node'`:
+  OpenClaw installs plugin dependencies with scripts disabled, so `node-nim` native binaries may be missing on first install. Run:
+
+```bash
+cd ~/.openclaw/extensions/netease-yunxin
+npm rebuild node-nim
+```
+
+On Windows PowerShell:
+
+```powershell
+cd $env:USERPROFILE\.openclaw\extensions\netease-yunxin
+npm rebuild node-nim
+```

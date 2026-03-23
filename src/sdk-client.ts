@@ -238,7 +238,7 @@ function loadV2(runtime?: { error?: (msg: string) => void }): V2NIMClient | null
     runtime?.error?.(
       `[netease-yunxin] node-nim load failed: ${msg}. ` +
         "Ensure node-nim is installed and built (native addon). " +
-        "With pnpm: run `pnpm approve-builds` then `pnpm rebuild node-nim` in the extension dir.",
+        "In the extension dir, run `npm rebuild node-nim` (or reinstall plugin then rebuild).",
     );
     return null;
   }
